@@ -6,7 +6,7 @@ The file can be included in your main Fluxbox menu inserting a row like:
 [include] (~/.fluxbox/menu-apps)
 ```
 
-## Configuration's file
+## Create the configuration's file
 Fluxbox Apps Menu can be configured through its YAML file
 
 The first step is create a copy of this file under our _.fluxbox_ folder:
@@ -17,4 +17,18 @@ $ fluxbox_apps_menu menuconfig
 
 Then let's edit it!
 
-## 
+## Configure commands
+Some applications are called used other applications in order to start them in a console or after authentication.
+
+This is the case of applications like YAST, which requires to be launched as super user, or Weechat which is an IRC client running in textual mode.
+
+The two rows below can be used to configure the wanted application to switch the user and run an application in console mode.
+
+The other options for _:switch_user_ are: _kdesu_, _gnomesu_.
+
+The other options for _:terminal_ are: urxvt, konsole, xterm, ...
+
+```
+:switch_user: 'xdg-su'
+:terminal: 'xdg-terminal'
+```
