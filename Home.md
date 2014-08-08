@@ -24,9 +24,9 @@ This is the case of applications like YAST, which requires to be launched as sup
 
 The two rows below can be used to configure the wanted application to switch the user and run an application in console mode.
 
-The other options for _:switch_user_ are: _kdesu_, _gnomesu_.
+The other options for **:switch_user** are: _kdesu_, _gnomesu_.
 
-The other options for _:terminal_ are: urxvt, konsole, xterm, ...
+The other options for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 
 ```
 :switch_user: 'xdg-su'
