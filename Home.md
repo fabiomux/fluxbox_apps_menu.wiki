@@ -34,6 +34,13 @@ The other options for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 ```
 
 ## Paths and file exclusion
+There are paths you can define to look into for icons, desktop files and also exclude certain desktop files using a regular expression as string.
+
+The key **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files.
+
+The key **:icon_paths** represents the list of folders where the icons are found, the folder in the top is the first to be analyzed
+
+The key **:app_paths** represents the list of folders where the .desktop files are found, this application doesn't look in subfolders so they have to be specified manually.
 
 ```
 :banned_files: 
