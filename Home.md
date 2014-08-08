@@ -32,3 +32,24 @@ The other options for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 :switch_user: 'xdg-su'
 :terminal: 'xdg-terminal'
 ```
+
+## Paths and file exclusion
+
+```
+:banned_files: 
+- 'qmmp_.*'
+- 'umplayer_.*'
+:icon_paths:
+- /usr/share/icons/gnome/16x16/apps
+- /usr/share/icons/oxygen/16x16/apps
+- /usr/share/icons/hicolor/16x16/apps
+- /usr/share/pixmaps
+- /usr/share/icons/hicolor/32x32/apps
+- /usr/share/icons/oxygen/16x16/categories
+- /usr/share/icons/hicolor/48x48/apps
+- /usr/share/icons/hicolor/128x128/apps
+:app_paths:
+- /usr/share/applications
+- /usr/share/applications/kde4
+- /usr/share/applications/YaST2
+```
