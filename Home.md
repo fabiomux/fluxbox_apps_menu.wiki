@@ -40,7 +40,7 @@ The key **:banned_files** contains a list of regular expressions to match in ord
 
 The key **:icon_paths** represents the list of folders where the icons are found, the folder in the top is the first to be analyzed
 
-The key **:app_paths** represents the list of folders where the .desktop files are found, this application doesn't look in subfolders so they have to be specified manually.
+The key **:app_paths** represents the list of folders where the .desktop files are found, the searching is not recursive so the subfolders have to be specified manually.
 
 ```
 :banned_files: 
@@ -60,3 +60,113 @@ The key **:app_paths** represents the list of folders where the .desktop files a
 - /usr/share/applications/kde4
 - /usr/share/applications/YaST2
 ```
+
+## Menu folders and categories
+The application's menu is structured in several _folders_ and _subfolders_ each one having a custom icon and a list of related categories usually found within the _.desktop_ files.
+
+Sometimes we want to assign manually a folder to a specific application in order to prevent a wrong placement within the menu tree, this is achieved simply writing the name of the application (key _Name_ within the _.desktop_ file) with an empty string as value.
+
+```
+:menu:
+  Development:
+    :icon: applications-development
+    :categories:
+    - Development
+  Educational:
+    :icon: applications-education-science
+    :categories:
+    - Science
+    - Astronomy
+    - Education
+    - Geography
+  Games:
+    :icon: applications-games
+    :categories:
+    - Game
+    - CardGame
+  Graphic:
+    :icon: applications-graphics
+    :categories:
+    - Graphics
+    - VectorGraphics
+  Internet:
+    :icon: applications-internet
+    :categories:
+    - Network
+  Multimedia:
+    :icon: applications-multimedia
+    :categories:
+    - Audio
+    - Video
+    - Player
+    - AudioVideoEditing
+    - Mixer
+    - Recorder
+    - DiscBurning
+  Office:
+    :icon: applications-office
+    :categories:
+    - Office
+    LibreOffice Draw: ''
+  System:
+    :icon: applications-system
+    :categories:
+    - Settings
+    - System
+    - DesktopSettings
+    - Documentation
+    '. / Yast /':
+      :icon: yast-mascot
+      :categories:
+      - Yast
+      Hardware:
+        :icon: package_yast_hardware
+        :categories:
+        - X-SuSE-YaST-Hardware
+      Miscellaneous:
+        :icon: package_yast_misc
+        :categories:
+        - X-SuSE-YaST-Misc
+      Network Devices:
+        :icon: yast-network_devices
+        :categories:
+        - X-SuSE-YaST-Network
+      Network Services:
+        :icon: yast-network_services
+        :categories:
+        - X-SuSE-YaST-Net_advanced
+      Security and Users:
+        :icon: yast-security
+        :categories:
+        - X-SuSE-YaST-Security
+      System:
+        :icon: package_yast_system
+        :categories:
+        - X-SuSE-YaST-System
+      Software:
+        :icon: yast-software
+        :categories:
+        - X-SuSE-YaST-Software
+      Support:
+        :icon: yast-support
+        :categories:
+        - X-SuSE-YaST-Support
+  Utility:
+    :icon: applications-utilities
+    :categories:
+    - Archiving
+    - Utility
+    '. / Text Files /':
+      :icon: accessories-text-editor
+      :categories:
+        - TextEditor
+    '. / File Managers /':
+      :icon: system-file-manager
+      :categories:
+      - FileManager
+    '. / Terminal Emulators /':
+      :icon: utilities-terminal
+      :categories:
+      - TerminalEmulator
+```
+
