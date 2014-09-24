@@ -7,7 +7,7 @@ The file can be included in your main Fluxbox menu inserting a row like:
 ```
 
 ## Create the configuration's file
-Fluxbox Apps Menu can be configured through its YAML file
+Fluxbox Apps Menu has default settings which can be configured through a YAML file
 
 The first step is create a copy of this file under our _.fluxbox_ folder:
 
@@ -17,8 +17,8 @@ $ fluxbox_apps_menu menuconfig
 
 Then let's edit it!
 
-## Configure commands
-Some applications are called used other applications in order to start them in a console or after authentication.
+## Commands configuration
+Some applications are called using other applications in order to start them in a console or after authentication.
 
 This is the case of applications like YAST, which requires to be launched as super user, or Weechat which is an IRC client running in textual mode.
 
@@ -33,7 +33,7 @@ The other options for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 :terminal: 'xdg-terminal'
 ```
 
-## Paths and file exclusion
+## Paths and files exclusion
 There are paths you can define to look into for icons, desktop files and also exclude certain desktop files using a regular expression as string.
 
 The key **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files.
