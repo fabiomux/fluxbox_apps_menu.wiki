@@ -64,11 +64,11 @@ The key **:app_paths** represents the list of folders where the .desktop files a
 ## Menu folders and categories
 The application's menu is structured in several _folders_ and _subfolders_ each one having a custom icon and a list of related categories usually found within the _.desktop_ files.
 
-Sometimes we want to assign manually a folder to a specific application in order to prevent a wrong placement within the menu tree, this is achieved simply writing the name of the application (key _Name_ within the _.desktop_ file) with an empty string as value, an example belos is given by the _Libreoffice Draw_ item.
+Sometimes we want to assign manually a folder for a specific application to prevent a wrong placement within the menu, this is achieved simply writing the name of the application (watch key _Name_ within the _.desktop_ file associated) with an empty string as value, like the _Libreoffice Draw_ item in the below example.
 
-There are a couple of field for each folder: 
-* **:icon**: this is the name of the icon which will be used beside the folder item
-* **:categories**: this is the list of categories mapped in order to associate an application to the folder, they are listed as an array of values weighty by their index (the smaller has the precedence)
+I want to remark a couple of fields for each folder: 
+* **:icon**: this is the name of the icon showing beside the category folder
+* **:categories**: this is the list of categories mapped to associate an application to the folder, they are listed as an array of values weighty by their index (the smaller has the precedence)
 
 ```
 :menu:
