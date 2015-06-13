@@ -69,6 +69,7 @@ Sometimes we want to assign manually a folder for a specific application to prev
 I want to remark a couple of fields for each folder: 
 * **:icon**: this is the name of the icon showing beside the category folder
 * **:categories**: this is the list of categories mapped to associate an application to the folder, they are listed as an array of values weighty by their index (the smaller has the precedence)
+* **:mandatory_categories**: these one are the mandatory categories, this field allows to put in a certain folder only the applications which have all the categories listed here. (**new since 1.2.0**)
 
 ```
 :menu:
