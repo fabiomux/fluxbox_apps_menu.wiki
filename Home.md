@@ -1,51 +1,61 @@
 # Welcome to the Fluxbox Apps Menu wiki!
-Fluxbox Apps Menu generate a file collecting all the applications installed in your Linux box providing a desktop file.
-The file can be included in your main Fluxbox menu inserting a row like:
+Fluxbox Apps Menu builds a menu collecting all the applications installed in your Linux box which provide a _.desktop_  file (which are the only meant to be shown in some KDE, Gnome or whatever DE menu), with all the relevant info about name, command to run, icon and category.
+
+All this only running:
+
+```
+$ fluxbox_apps_menu build
+```
+
+Then the generated file can be included in your main Fluxbox menu inserting a row like:
 
 ```
 [include] (~/.fluxbox/menu-apps)
 ```
 
-## Create the configuration's file
+It's highly recommended to don't edit manually this file because will be overwrite with the next building, customizations are allowed though ... 
+
+## Customizations
 Fluxbox Apps Menu has default settings which can be configured through a YAML file
 
 The first step is create a copy of this file under our _.fluxbox_ folder:
 
 ```
-$ fluxbox_apps_menu menuconfig
+$ fluxbox_apps_menu config
 ```
 
 Then let's edit it!
 
-## Commands configuration
+### Privileges and terminal commands
 Some applications are called using other applications in order to start them in a console or after authentication.
 
 This is the case of applications like YAST, which requires to be launched as super user, or Weechat which is an IRC client running in textual mode.
 
 The two rows below can be used to configure the wanted application to switch the user and run an application in console mode.
 
-The other options for **:switch_user** are: _kdesu_, _gnomesu_.
-
-The other options for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
-
 ```
 :switch_user: 'xdg-su'
 :terminal: 'xdg-terminal'
 ```
 
-## Paths and files exclusion
-There are paths you can define to look into for icons, desktop files and also exclude certain desktop files using a regular expression as string.
+Other values for **:switch_user** are: _kdesu_, _gnomesu_.
 
-The key **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files.
+Other values for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 
-The key **:icon_paths** represents the list of folders where the icons are found, the folder in the top is the first to be analyzed
+### Paths and inclusion/exclusion exceptions
+There are paths you can define to look into for other icons or applications, desktop files to hide because uselessly repetitive or some other hidden you want to show, when it's time to break the rules, there are the keys to do it:
 
-The key **:app_paths** represents the list of folders where the .desktop files are found, the searching is not recursive so the subfolders have to be specified manually.
+* **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files;
+* **:unhide_files** like the previous but instead here the applications are forced to show;
+* **:icon_paths** contains the list of folders where look for icons, the folder in the top is the first to be chosen;
+* **:app_paths** contains the list of folders where the _.desktop_ files are found, recursion is not provided so  subfolders have to be specified manually.
 
 ```
 :banned_files: 
 - 'qmmp_.*'
 - 'umplayer_.*'
+:unhide_files:
+- 'kde5-nm-connection-editor.*'
 :icon_paths:
 - /usr/share/icons/gnome/16x16/apps
 - /usr/share/icons/oxygen/16x16/apps
@@ -61,58 +71,33 @@ The key **:app_paths** represents the list of folders where the .desktop files a
 - /usr/share/applications/YaST2
 ```
 
-## Menu folders and categories
+### Folders and categories
 The application's menu is structured in several _folders_ and _subfolders_ each one having a custom icon and a list of related categories usually found within the _.desktop_ files.
 
-Sometimes we want to assign manually a folder for a specific application to prevent a wrong placement within the menu, this is achieved simply writing the name of the application (watch key _Name_ within the _.desktop_ file associated) with an empty string as value, like the _Libreoffice Draw_ item in the below example.
-
-I want to remark a couple of fields for each folder: 
-* **:icon**: this is the name of the icon showing beside the category folder
-* **:categories**: this is the list of categories mapped to associate an application to the folder, they are listed as an array of values weighty by their index (the smaller has the precedence)
-* **:mandatory_categories**: these one are the mandatory categories, this field allows to put in a certain folder only the applications which have all the categories listed here. (**new since 1.2.0**)
+Sometimes we want to assign manually a folder for a specific application to prevent a wrong placement within the menu, this is achieved simply writing the name of the application (watch key _Name_ within the _.desktop_ file associated) with an empty string as value, like the _Libreoffice Draw_ item in the example below.
 
 ```
+...
 :menu:
-  Development:
-    :icon: applications-development
-    :categories:
-    - Development
-  Educational:
-    :icon: applications-education-science
-    :categories:
-    - Science
-    - Astronomy
-    - Education
-    - Geography
-  Games:
-    :icon: applications-games
-    :categories:
-    - Game
-    - CardGame
-  Graphic:
-    :icon: applications-graphics
-    :categories:
-    - Graphics
-    - VectorGraphics
-  Internet:
-    :icon: applications-internet
-    :categories:
-    - Network
-  Multimedia:
-    :icon: applications-multimedia
-    :categories:
-    - Audio
-    - Video
-    - Player
-    - AudioVideoEditing
-    - Mixer
-    - Recorder
-    - DiscBurning
+  ...
   Office:
     :icon: applications-office
     :categories:
     - Office
     LibreOffice Draw: ''
+   ...
+```
+
+### Other options
+The syntax in the YAML file is pretty self-explainatory so i will just hilight some fields:
+* **:icon**: this is the name of the icon associated to the category folder, be sure to have the related icon under one of the path discussed above or update the list;
+* **:categories**: this is the list of categories which allows to associate an application to the folder, can find the categories related to an application watching its _.desktop_ file;
+* **:mandatory_categories**: this field allows restrict the folder to the applications belonging to all the listed categories (_mandatory_).
+
+```
+...
+:menu:
+  ...
   System:
     :icon: applications-system
     :categories:
@@ -120,58 +105,12 @@ I want to remark a couple of fields for each folder:
     - System
     - DesktopSettings
     - Documentation
-    '. / Yast /':
-      :icon: yast-mascot
+    '. / Gnome /':
+      :icon:
+      :mandatory_categories:
+      - X-GNOME-Settings-Panel
       :categories:
-      - Yast
-      Hardware:
-        :icon: package_yast_hardware
-        :categories:
-        - X-SuSE-YaST-Hardware
-      Miscellaneous:
-        :icon: package_yast_misc
-        :categories:
-        - X-SuSE-YaST-Misc
-      Network Devices:
-        :icon: yast-network_devices
-        :categories:
-        - X-SuSE-YaST-Network
-      Network Services:
-        :icon: yast-network_services
-        :categories:
-        - X-SuSE-YaST-Net_advanced
-      Security and Users:
-        :icon: yast-security
-        :categories:
-        - X-SuSE-YaST-Security
-      System:
-        :icon: package_yast_system
-        :categories:
-        - X-SuSE-YaST-System
-      Software:
-        :icon: yast-software
-        :categories:
-        - X-SuSE-YaST-Software
-      Support:
-        :icon: yast-support
-        :categories:
-        - X-SuSE-YaST-Support
-  Utility:
-    :icon: applications-utilities
-    :categories:
-    - Archiving
-    - Utility
-    '. / Text Files /':
-      :icon: accessories-text-editor
-      :categories:
-        - TextEditor
-    '. / File Managers /':
-      :icon: system-file-manager
-      :categories:
-      - FileManager
-    '. / Terminal Emulators /':
-      :icon: utilities-terminal
-      :categories:
-      - TerminalEmulator
+      - X-GNOME-Settings-Panel
+  ...
 ```
 
