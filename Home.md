@@ -1,22 +1,20 @@
 # Welcome to the Fluxbox Apps Menu wiki!
-Fluxbox Apps Menu builds a menu collecting all the applications installed in your Linux box which provide a _.desktop_  file (which are the only meant to be shown in some KDE, Gnome or whatever DE menu), with all the relevant info about name, command to run, icon and category.
-
-All this only running:
+FluxboxAppsMenu builds a system menu with all the applications installed in your Linux box providing a _.desktop_  file running only:
 
 ```
 $ fluxbox_apps_menu build
 ```
 
-Then the generated file can be included in your main Fluxbox menu inserting a row like:
+The generated file can be included in your main Fluxbox menu using a line like:
 
 ```
 [include] (~/.fluxbox/menu-apps)
 ```
 
-It's highly recommended to don't edit manually this file because will be overwrite with the next building, customizations are allowed though ... 
+The output file _menu-apps_ can be customized specifying some options within a config file.
 
 ## Customizations
-Fluxbox Apps Menu has default settings which can be configured through a YAML file
+FluxboxAppsMenu has default settings which can be configured through a YAML file
 
 The first step is create a copy of this file under our _.fluxbox_ folder:
 
@@ -29,9 +27,9 @@ Then let's edit it!
 ### Privileges and terminal commands
 Some applications are called using other applications in order to start them in a console or after authentication.
 
-This is the case of applications like YAST, which requires to be launched as super user, or Weechat which is an IRC client running in textual mode.
+This is the case of applications like YAST, which requires to be launch as super user, or Weechat which is an IRC client running in textual mode.
 
-The two rows below can be used to configure the wanted application to switch the user and run an application in console mode.
+The two lines below can be used relatively to configure the wanted application to switch to super user and run an application in console mode.
 
 ```
 :switch_user: 'xdg-su'
@@ -41,6 +39,14 @@ The two rows below can be used to configure the wanted application to switch the
 Other values for **:switch_user** are: _kdesu_, _gnomesu_.
 
 Other values for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
+
+### Icon override
+For each application can override its icon simply writing the couple _App Name: icon_name_ under the _:icons_ key:
+
+```
+:icons:
+  App Name: icon-name
+```
 
 ### Paths and inclusion/exclusion exceptions
 There are paths you can define to look into for other icons or applications, desktop files to hide because uselessly repetitive or some other hidden you want to show, when it's time to break the rules, there are the keys to do it:
