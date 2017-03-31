@@ -24,20 +24,12 @@ $ fluxbox_apps_menu config
 
 Then let's edit it!
 
-### Privileges and terminal commands
-Some applications are called using other applications in order to start them in a console or after authentication.
-
-This is the case of applications like YAST, which requires to be launch as super user, or Weechat which is an IRC client running in textual mode.
-
-The two lines below can be used relatively to configure the wanted application to switch to super user and run an application in console mode.
+### Terminal mode
+Some applications like _mc_ and _Weechat_ runs only in console, that's why is allowed to specify a proper terminal to start them, to default it points to _xdg-terminal_ but other values are allowed.
 
 ```
-:switch_user: 'xdg-su'
 :terminal: 'xdg-terminal'
 ```
-
-Other values for **:switch_user** are: _kdesu_, _gnomesu_.
-
 Other values for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 
 ### Icon override
