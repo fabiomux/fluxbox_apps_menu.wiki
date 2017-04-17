@@ -90,7 +90,7 @@ Sometimes we want to assign manually a folder for a specific application to prev
 The syntax in the YAML file is pretty self-explainatory so i will just hilight some fields:
 * **:icon**: this is the name of the icon associated to the category folder, be sure to have the related icon under one of the path discussed above or update the list;
 * **:categories**: this is the list of categories which allows to associate an application to the folder, can find the categories related to an application watching its _.desktop_ file;
-* **:mandatory_categories**: this field allows restrict the folder to the applications belonging to all the listed categories (_mandatory_).
+* **:mandatory_categories**: this field limits the folder to the applications belonging to all the listed categories (_mandatory_).
 
 ```
 ...
