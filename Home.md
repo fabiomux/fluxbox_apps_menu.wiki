@@ -1,52 +1,38 @@
-# Welcome to the Fluxbox Apps Menu wiki!
-FluxboxAppsMenu builds a system menu with all the applications installed in your Linux box providing a _.desktop_  file running only:
-
+# Welcome to the FluxboxAppsMenu wiki!
+FluxboxAppsMenu builds the application's menu for your favorite window manager Fluxbox just running this command in a terminal:
 ```
 $ fluxbox_apps_menu build
 ```
-
-The generated file can be included in your main Fluxbox menu using a line like:
-
+All the installed applications providing a _.desktop_ file be parsed and the result file `~/.fluxbox/menu-apps` created ready to be included in your main menu `~/.fluxbox/menu` with this line:
 ```
 [include] (~/.fluxbox/menu-apps)
 ```
 
-The output file _menu-apps_ can be customized specifying some options within a config file.
-
 ## Customizations
-FluxboxAppsMenu has default settings which can be configured through a YAML file
-
-The first step is create a copy of this file under our _.fluxbox_ folder:
-
+FluxboxAppsMenu can be configured through a YAML file, create the skeleton file is the first step:
 ```
 $ fluxbox_apps_menu config
 ```
-
-Then let's edit it!
+Thus the file `~/.fluxbox/fluxbox_apps_menu.yaml` will be ready to be edited.
 
 ### Terminal mode
-Some applications like _mc_ and _Weechat_ runs only in console, that's why is allowed to specify a proper terminal to start them, to default it points to _xdg-terminal_ but other values are allowed.
-
+Some applications like _mc_ and _Weechat_ only start in a terminal emulator, with this key we can explicit which one to use. The default _xdg-terminal_ opens the user's preferred terminal emulator application.
 ```
 :terminal: 'xdg-terminal'
 ```
 Other values for **:terminal** are: _urxvt_, _konsole_, _xterm_, ...
 
 ### Icon override
-For each application can override its icon simply writing the couple _App Name: icon_name_ under the _:icons_ key:
+Override the icon to show beside any item is easy as writing the couple _App Name: icon_name_ :
 
 ```
 :icons:
-  App Name: icon-name
+  "App Name": icon-name
+  "App Name 2": icon-name-2
 ```
 
-### Paths and inclusion/exclusion exceptions
-There are paths you can define to look into for other icons or applications, desktop files to hide because uselessly repetitive or some other hidden you want to show, when it's time to break the rules, there are the keys to do it:
-
-* **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files;
-* **:unhide_files** like the previous but instead here the applications are forced to show;
-* **:icon_paths** contains the list of folders where look for icons, the folder in the top is the first to be chosen;
-* **:app_paths** contains the list of folders where the _.desktop_ files are found, recursion is not provided so  subfolders have to be specified manually.
+### Paths to include/exclude
+There are paths you can define to look into for other icons or applications, applications to hide because uselessly repetitive or some other hidden by default that would be useful to show:
 
 ```
 :banned_files: 
@@ -68,12 +54,13 @@ There are paths you can define to look into for other icons or applications, des
 - /usr/share/applications/kde4
 - /usr/share/applications/YaST2
 ```
+* **:banned_files** contains a list of regular expressions to match in order to exclude the related desktop files;
+* **:unhide_files** unlike the previous key the applications mentioned here are forced to show;
+* **:icon_paths** contains the list of folders where to look for icons, the folder in the top is the first to be chosen;
+* **:app_paths** contains the list of folders to look for _.desktop_ files, recursion is not provided so subfolders have to be specified manually.
 
-### Folders and categories
-The application's menu is structured in several _folders_ and _subfolders_ each one having a custom icon and a list of related categories usually found within the _.desktop_ files.
-
-Sometimes we want to assign manually a folder for a specific application to prevent a wrong placement within the menu, this is achieved simply writing the name of the application (watch key _Name_ within the _.desktop_ file associated) with an empty string as value, like the _Libreoffice Draw_ item in the example below.
-
+### Menu assignment and overriding
+The application's menu is structured in several _menus_ and _submenus_ each one having a label, a custom icon and a list of related categories which have to match the ones found within the _.desktop_ file in order to assign an application to the folder itself.
 ```
 ...
 :menu:
@@ -82,16 +69,22 @@ Sometimes we want to assign manually a folder for a specific application to prev
     :icon: applications-office
     :categories:
     - Office
+   ...
+```
+Sometimes we want to assign manually a folder for a specific application because the categories don't match as we would, that's why simply writing the name of the application with an empty string as a value we can override its position.
+```
+...
+:menu:
+  ...
+  Office:
+    :icon: applications-office
+    :categories:
+    - Office
+    # "LibreOffice Draw" will be assigned to "Office" menu instead of "Graphic"
     LibreOffice Draw: ''
    ...
 ```
-
-### Other options
-The syntax in the YAML file is pretty self-explainatory so i will just hilight some fields:
-* **:icon**: this is the name of the icon associated to the category folder, be sure to have the related icon under one of the path discussed above or update the list;
-* **:categories**: this is the list of categories which allows to associate an application to the folder, can find the categories related to an application watching its _.desktop_ file;
-* **:mandatory_categories**: this field limits the folder to the applications belonging to all the listed categories (_mandatory_).
-
+Sometimes we want only applications belonging to a certain set of categories be included in a menu, _mandatory_categories_ is the key to exclude those applications having categories in _categories_ but not in _mandatory_categories_.
 ```
 ...
 :menu:
@@ -111,4 +104,3 @@ The syntax in the YAML file is pretty self-explainatory so i will just hilight s
       - X-GNOME-Settings-Panel
   ...
 ```
-
