@@ -7,6 +7,20 @@ All the installed applications providing a _.desktop_ file be parsed and the res
 ```
 [include] (~/.fluxbox/menu-apps)
 ```
+### Other building options
+To have more info about the building process just use the switch:
+```
+$ fluxbox_apps_menu build --verbose
+```
+To create the menu with a different filename (still under the _~/.fluxbox_ folder):
+```
+$ fluxbox_apps_menu build -f "just_another_file.mnu"
+```
+To overwrite automatically the generated file:
+```
+$ fluxbox_apps_menu build -o
+```
+All these additional switches can be combined together to fit your purpose.
 
 ## Customizations
 FluxboxAppsMenu can be configured through a YAML file, create the skeleton file is the first step:
