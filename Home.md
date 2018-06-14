@@ -1,12 +1,16 @@
 # Welcome to the FluxboxAppsMenu wiki!
-FluxboxAppsMenu builds the application's menu for your favorite window manager Fluxbox just running this command in a terminal:
+FluxboxAppsMenu builds the application's menu for your favorite window manager _Fluxbox_ providing some customization feature which helps to automatize easily the whole process.
+
+## Building
+To build the menu just run this command in a terminal:
 ```
 $ fluxbox_apps_menu build
 ```
-All the installed applications providing a _.desktop_ file be parsed and the result file `~/.fluxbox/menu-apps` created ready to be included in your main menu `~/.fluxbox/menu` with this line:
+All the installed applications providing a _.desktop_ file will be parsed and the created file `~/.fluxbox/menu-apps` can be included in your main menu `~/.fluxbox/menu` adding the following line:
 ```
 [include] (~/.fluxbox/menu-apps)
 ```
+
 ### Other building options
 To have more info about the building process just use the switch:
 ```
@@ -20,7 +24,7 @@ To overwrite automatically the generated file:
 ```
 $ fluxbox_apps_menu build -o
 ```
-All these additional switches can be combined together to fit your purpose.
+All these additional options can be combined together to fit your purpose.
 
 ## Customizations
 FluxboxAppsMenu can be configured through a YAML file, create the skeleton file is the first step:
